@@ -1,0 +1,20 @@
+From: Carol <carol@example.com>
+To: ava@localhost
+Subject: Here is a file
+Message-ID: <att-1@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIX"
+
+--MIX
+Content-Type: text/plain; charset="utf-8"
+
+See attachment.
+
+--MIX
+Content-Type: text/plain; charset="utf-8"; name="note.txt"
+Content-Disposition: attachment; filename="note.txt"
+Content-Transfer-Encoding: base64
+
+aGVsbG8gYXR0YWNobWVudA==
+
+--MIX--

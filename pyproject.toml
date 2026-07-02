@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentinbox"
+version = "0.1.0"
+description = "Open-source email infrastructure for AI agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "agentinbox contributors" }]
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlmodel",
+    "alembic",
+    "psycopg[binary]",
+    "pydantic-settings",
+    "boto3",
+    "aiosmtpd",
+    "mail-parser",
+    "dkimpy",
+    "cryptography",
+    "httpx",
+    "python-multipart",
+]
+
+[project.urls]
+Homepage = "https://agentinbox.site"
+Repository = "https://github.com/Unify-DB/AgentInbox"
+Documentation = "https://agentinbox.site/docs"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[project.scripts]
+agentinbox = "agentinbox.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentinbox"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+# B008: calling Depends() in argument defaults is the idiomatic FastAPI pattern.
+ignore = ["B008"]

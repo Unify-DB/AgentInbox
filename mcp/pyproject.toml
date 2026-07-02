@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentinbox-mcp"
+version = "0.1.0"
+description = "MCP server exposing agentinbox tools to AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "agentinbox contributors" }]
+dependencies = ["mcp", "agentinbox"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+agentinbox-mcp = "server:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["server.py"]
+sources = ["."]

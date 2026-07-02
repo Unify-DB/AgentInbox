@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.6rem;
+
+    /* Dark theme is the default (AgentMail-like slate/indigo). */
+    --background: 222 20% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 222 18% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --primary: 245 75% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 14% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 222 14% 15%;
+    --muted-foreground: 215 15% 58%;
+
+    --accent: 222 14% 18%;
+    --accent-foreground: 210 20% 96%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 14% 18%;
+    --input: 222 14% 18%;
+    --ring: 245 75% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Thin, unobtrusive scrollbars to match the dark UI. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

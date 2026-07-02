@@ -1,0 +1,18 @@
+From: Alice <alice@example.com>
+To: ava@localhost
+Subject: Hello Ava
+Message-ID: <alt-1@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUND"
+
+--BOUND
+Content-Type: text/plain; charset="utf-8"
+
+Hello in plain text.
+
+--BOUND
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Hello in <b>HTML</b>.</p></body></html>
+
+--BOUND--

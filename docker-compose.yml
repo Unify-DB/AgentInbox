@@ -1,0 +1,68 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agentinbox
+      POSTGRES_PASSWORD: agentinbox
+      POSTGRES_DB: agentinbox
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentinbox -d agentinbox"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - appdata:/data
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn agentinbox.main:create_app --factory --host 0.0.0.0 --port 8000"
+
+  smtp:
+    build: .
+    env_file: .env
+    # The listener forwards to the api service inside the compose network.
+    environment:
+      API_BASE_URL: http://api:8000
+    ports:
+      - "2525:2525"
+    depends_on:
+      - api
+    volumes:
+      - appdata:/data
+    command: ["python", "-m", "agentinbox.cli", "run-smtp"]
+
+  # Real-time web dashboard (Next.js). Talks to the API only over the internal
+  # compose network; the browser reaches it at http://localhost:3000.
+  dashboard:
+    build: ./dashboard
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  # Local outbound sink + web UI for testing without SES.
+  # OUTBOUND_PROVIDER=smtp + SMTP_HOST=mailpit (the .env defaults) send here.
+  # Open http://localhost:8025 to view captured mail. Switch OUTBOUND_PROVIDER
+  # to "ses" (with AWS creds) for real delivery.
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"  # web UI
+      - "1025:1025"  # SMTP
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  appdata:

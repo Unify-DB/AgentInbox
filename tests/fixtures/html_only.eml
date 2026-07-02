@@ -1,0 +1,8 @@
+From: Bob <bob@example.com>
+To: ava@localhost
+Subject: HTML only
+Message-ID: <html-1@example.com>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Only <b>HTML</b> here.</p><p>Second line.</p></body></html>

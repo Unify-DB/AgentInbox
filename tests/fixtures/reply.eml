@@ -1,0 +1,10 @@
+From: Alice <alice@example.com>
+To: ava@localhost
+Subject: Re: Hello Ava
+Message-ID: <reply-1@example.com>
+In-Reply-To: <alt-1@example.com>
+References: <alt-1@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+This is my reply.
