@@ -36,7 +36,11 @@ export function StatCard({
           </div>
           <p className={cn("mt-2 text-3xl font-semibold tabular-nums", accent)}>{value}</p>
         </div>
-        {icon ? <div className="text-muted-foreground">{icon}</div> : null}
+        {icon ? (
+          <div className="flex size-9 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
+            {icon}
+          </div>
+        ) : null}
       </CardContent>
     </Card>
   );

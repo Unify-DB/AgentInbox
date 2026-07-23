@@ -39,11 +39,11 @@ export function Sidebar() {
   return (
     <aside className="flex h-screen w-60 shrink-0 flex-col border-r border-border bg-card/40">
       <div className="flex items-center gap-2 px-5 py-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary">
           <Mail className="h-4 w-4" />
         </div>
         <div className="leading-tight">
-          <p className="text-sm font-semibold">agentinbox</p>
+          <p className="font-mono text-sm font-semibold">agentinbox</p>
           <p className="text-xs text-muted-foreground">Dashboard</p>
         </div>
       </div>
